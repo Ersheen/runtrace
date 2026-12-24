@@ -1,0 +1,14 @@
+{
+  "Records": [
+    {
+      "eventID": "write-1",
+      "eventTime": "2026-12-01T00:01:00Z",
+      "eventSource": "ssm.amazonaws.com",
+      "eventName": "PutParameter",
+      "readOnly": false,
+      "userIdentity": {
+        "accessKeyId": "SYNTHETIC-KEY"
+      }
+    }
+  ]
+}

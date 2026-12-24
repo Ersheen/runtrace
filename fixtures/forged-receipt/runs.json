@@ -1,0 +1,9 @@
+{
+  "receipts": [
+    {
+      "eventID": "write-1",
+      "runId": "999",
+      "attempt": 1
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "SubjectSourceKey": "sub",
+  "SubjectTypeValue": "workload",
+  "KeyDefinitionList": [
+    {"SourceKey": "run_id", "TargetKey": "runId"},
+    {"SourceKey": "run_attempt", "TargetKey": "runAttempt"},
+    {"SourceKey": "repository_id", "TargetKey": "repositoryId"}
+  ]
+}

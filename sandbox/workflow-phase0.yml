@@ -1,0 +1,57 @@
+name: RunTrace Phase 0 Capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Capture scenario (A, B, C, D, E, F, or G)"
+        required: true
+        type: choice
+        options: [A, B, C, D, E, F, G]
+      session_name:
+        description: "Optional role-session-name (used for B or G)"
+        required: false
+        default: ""
+      parameter_name:
+        description: "SSM parameter under /runtrace/"
+        required: false
+        default: "/runtrace/demo"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS (pre-6.2.0 for C)
+        if: inputs.scenario == 'C'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.RUNTRACE_ROLE_ARN }}
+          aws-region: ${{ vars.RUNTRACE_AWS_REGION }}
+
+      - name: Configure AWS (default or explicit session name)
+        if: inputs.scenario != 'C' && inputs.session_name == ''
+        uses: aws-actions/configure-aws-credentials@v6.2.0
+        with:
+          role-to-assume: ${{ vars.RUNTRACE_ROLE_ARN }}
+          aws-region: ${{ vars.RUNTRACE_AWS_REGION }}
+
+      - name: Configure AWS (custom session name for B/G)
+        if: inputs.scenario != 'C' && inputs.session_name != ''
+        uses: aws-actions/configure-aws-credentials@v6.2.0
+        with:
+          role-to-assume: ${{ vars.RUNTRACE_ROLE_ARN }}
+          aws-region: ${{ vars.RUNTRACE_AWS_REGION }}
+          role-session-name: ${{ inputs.session_name }}
+
+      - name: Write harmless SSM parameter (expected denied for F)
+        run: |
+          echo "run_id=${{ github.run_id }} run_attempt=${{ github.run_attempt }}"
+          if [ "${{ inputs.scenario }}" = "F" ]; then
+            aws ssm put-parameter --name "/runtrace-denied/test" --type String --value "denied-check" --overwrite || true
+          else
+            aws ssm put-parameter --name "${{ inputs.parameter_name }}" --type String --value "run=${{ github.run_id }}-${{ github.run_attempt }}" --overwrite
+          fi

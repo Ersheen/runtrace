@@ -1,0 +1,91 @@
+{
+  "Records": [
+    {
+      "eventID": "event1",
+      "eventSource": "service",
+      "eventName": "other",
+      "errorCode": "",
+      "userAgent": "",
+      "readOnly": false,
+      "requestParameters": {},
+      "userIdentity": {
+        "accessKeyId": "key2",
+        "transactionContext": {},
+        "sessionContext": {
+          "sessionIssuer": {}
+        }
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": ""
+        }
+      }
+    },
+    {
+      "eventID": "event3",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRoleWithWebIdentity",
+      "errorCode": "",
+      "userAgent": "",
+      "readOnly": null,
+      "requestParameters": {},
+      "userIdentity": {
+        "accessKeyId": "",
+        "transactionContext": {
+          "runAttempt": "runAttempt5",
+          "runId": "runId4"
+        },
+        "sessionContext": {
+          "sessionIssuer": {}
+        }
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "key2"
+        }
+      }
+    },
+    {
+      "eventID": "event6",
+      "eventSource": "service",
+      "eventName": "other",
+      "errorCode": "error",
+      "userAgent": "",
+      "readOnly": false,
+      "requestParameters": {},
+      "userIdentity": {
+        "accessKeyId": "",
+        "transactionContext": {},
+        "sessionContext": {
+          "sessionIssuer": {}
+        }
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": ""
+        }
+      }
+    },
+    {
+      "eventID": "event7",
+      "eventSource": "service",
+      "eventName": "other",
+      "errorCode": "",
+      "userAgent": "",
+      "readOnly": false,
+      "requestParameters": {},
+      "userIdentity": {
+        "accessKeyId": "",
+        "transactionContext": {},
+        "sessionContext": {
+          "sessionIssuer": {}
+        }
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": ""
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "Events": [
+    {
+      "CloudTrailEvent": "{\"eventID\": \"sts\", \"eventSource\": \"sts.amazonaws.com\", \"eventName\": \"AssumeRoleWithWebIdentity\", \"requestParameters\": {\"roleArn\": \"arn:aws:iam::000000000000:role/runtrace\"}, \"responseElements\": {\"credentials\": {\"accessKeyId\": \"fake\"}}, \"userIdentity\": {\"transactionContext\": {\"runId\": \"123\", \"runAttempt\": \"2\"}}}"
+    },
+    {
+      "CloudTrailEvent": "{\"eventID\": \"write\", \"eventSource\": \"ssm.amazonaws.com\", \"eventName\": \"PutParameter\", \"requestParameters\": {\"name\": \"/runtrace/demo\"}, \"userIdentity\": {\"accessKeyId\": \"fake\", \"sessionContext\": {\"sessionIssuer\": {\"arn\": \"arn:aws:iam::000000000000:role/runtrace\"}}}}"
+    }
+  ]
+}

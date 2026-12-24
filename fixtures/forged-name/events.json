@@ -1,0 +1,36 @@
+{
+  "Records": [
+    {
+      "eventID": "session-1",
+      "eventTime": "2026-12-01T00:00:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRoleWithWebIdentity",
+      "requestParameters": {
+        "roleSessionName": "gha-999-1"
+      },
+      "userIdentity": {
+        "principalId": "provider:repo:example@1/app@42:ref:refs/heads/main",
+        "transactionContext": {
+          "runId": "1001",
+          "runAttempt": "1",
+          "repositoryId": "42"
+        }
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "SYNTHETIC-KEY"
+        }
+      }
+    },
+    {
+      "eventID": "write-1",
+      "eventTime": "2026-12-01T00:01:00Z",
+      "eventSource": "ssm.amazonaws.com",
+      "eventName": "PutParameter",
+      "readOnly": false,
+      "userIdentity": {
+        "accessKeyId": "SYNTHETIC-KEY"
+      }
+    }
+  ]
+}

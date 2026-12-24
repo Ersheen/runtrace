@@ -1,0 +1,6 @@
+{"Records":[
+{"eventID":"write","eventName":"PutParameter","readOnly":false,"userIdentity":{"accessKeyId":"fake"}},
+{"eventID":"sts","eventSource":"sts.amazonaws.com","eventName":"AssumeRoleWithWebIdentity","responseElements":{"credentials":{"accessKeyId":"fake"}},"userIdentity":{"transactionContext":{"runId":"123","runAttempt":"2"}}},
+{"eventID":"denied","errorCode":"AccessDenied","readOnly":false},
+{"eventID":"unknown","readOnly":false}
+]}
